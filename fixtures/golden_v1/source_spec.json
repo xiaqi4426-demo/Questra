@@ -1,0 +1,389 @@
+{
+  "fixture_version": "golden_v1",
+  "description": "Synthetic contract fixtures only; screening numbers and budget values are offline test constants, not C07 measurements or the authoritative core letter. Candidate offsets refer to whole LF/NFC text. Each listed split is one full exposure.",
+  "created_at_utc": "2026-12-05T00:00:00Z",
+  "joint_calibration": {
+    "world_window_max_tokens": 8192,
+    "world_window_max_tokens_doc_end": 8191,
+    "M_max": 256,
+    "S_win_max": 2048,
+    "cold_start_delta_W_nats_per_token": 0.02,
+    "cold_start_screening_summary": {
+      "source": "synthetic fixture values; no model calls"
+    }
+  },
+  "documents": [
+    {
+      "name": "literal_controls",
+      "split": "train_autonomous",
+      "primary_bucket": 0,
+      "raw_text": "普通正文 <think> </think> <|endoftext|> <|to_self|> <|to_world|> <tool_call> <|im_start|> remains literal.\n"
+    },
+    {
+      "name": "blank_lines",
+      "split": "train_autonomous",
+      "primary_bucket": 3,
+      "raw_text": "第一段\n  \n第二段",
+      "candidate_boundaries": [
+        4
+      ]
+    },
+    {
+      "name": "closing_quote",
+      "split": "train_autonomous",
+      "primary_bucket": 3,
+      "raw_text": "他说：“可以。”然后离开。",
+      "candidate_boundaries": [
+        7
+      ]
+    },
+    {
+      "name": "opening_parenthesis",
+      "split": "train_autonomous",
+      "primary_bucket": 2,
+      "raw_text": "结果如下。（详情见附录）",
+      "candidate_boundaries": [
+        5
+      ]
+    },
+    {
+      "name": "double_exclamation",
+      "split": "train_autonomous",
+      "primary_bucket": 3,
+      "raw_text": "太好了！！继续。",
+      "candidate_boundaries": [
+        4
+      ]
+    },
+    {
+      "name": "indentation",
+      "split": "train_autonomous",
+      "primary_bucket": 0,
+      "raw_text": "if x:\n    pass",
+      "candidate_boundaries": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "name": "trailing_whitespace",
+      "split": "train_autonomous",
+      "primary_bucket": 0,
+      "raw_text": " \t[",
+      "candidate_boundaries": [
+        2
+      ]
+    },
+    {
+      "name": "combining_unicode",
+      "split": "train_autonomous",
+      "primary_bucket": 3,
+      "raw_text": "é"
+    },
+    {
+      "name": "crlf",
+      "split": "train_autonomous",
+      "primary_bucket": 2,
+      "raw_text": "Line one.\r\nLine two.\rLine three.\r\n"
+    },
+    {
+      "name": "multi_window",
+      "split": "train_autonomous",
+      "primary_bucket": 2,
+      "raw_text": "First window.\nLast window.\n",
+      "window_unit_counts": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "cold_zero",
+      "split": "train_cold_start",
+      "primary_bucket": 0,
+      "raw_text": "No demonstration.\nStill retained.\n",
+      "demonstrations": []
+    },
+    {
+      "name": "cold_normal",
+      "split": "train_cold_start",
+      "primary_bucket": 1,
+      "raw_text": "Given two values.\nAdd them.\n",
+      "demonstrations": [
+        {
+          "after_unit_id": 0,
+          "self_text": "Both values use the same unit.",
+          "unsupervised_prefix_tokens": 0
+        }
+      ]
+    },
+    {
+      "name": "cold_recovery",
+      "split": "train_cold_start",
+      "primary_bucket": 2,
+      "raw_text": "The first estimate failed.\nCheck the measurement.\n",
+      "demonstrations": [
+        {
+          "after_unit_id": 0,
+          "self_text": "Use the first estimate. Wait, its units differ; convert before comparing.",
+          "unsupervised_prefix_tokens": 5
+        }
+      ]
+    },
+    {
+      "name": "core_letter",
+      "splits": [
+        "train_cold_start",
+        "train_autonomous"
+      ],
+      "primary_bucket": 4,
+      "is_core_letter": true,
+      "sub_bucket": "core_letter",
+      "raw_text": "这是一段用于检验完整双次曝光的微信件样例。\n遇到疑问时，先核对事实。\n",
+      "demonstrations": []
+    },
+    {
+      "name": "train_autonomous_bucket_0",
+      "split": "train_autonomous",
+      "primary_bucket": 0,
+      "sub_bucket": null,
+      "language": "python",
+      "raw_text": "Training sample 0.\ndef square(x):\n    return x * x\n"
+    },
+    {
+      "name": "train_autonomous_bucket_1",
+      "split": "train_autonomous",
+      "primary_bucket": 1,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Training sample 1.\n若 a = b 且 b = c，则 a = c。\n等式满足传递性。\n"
+    },
+    {
+      "name": "train_autonomous_bucket_2",
+      "split": "train_autonomous",
+      "primary_bucket": 2,
+      "sub_bucket": null,
+      "language": "en",
+      "raw_text": "Training sample 2.\nWater freezes at zero degrees Celsius.\nPressure changes this point.\n"
+    },
+    {
+      "name": "train_autonomous_bucket_3",
+      "split": "train_autonomous",
+      "primary_bucket": 3,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Training sample 3.\n她沿着河岸走。\n桥边有人等待。\n"
+    },
+    {
+      "name": "train_autonomous_bucket_4",
+      "split": "train_autonomous",
+      "primary_bucket": 4,
+      "sub_bucket": "5b_essay",
+      "language": "zh",
+      "raw_text": "Training sample 4.\n先记录观察。\n再检验解释是否成立。\n"
+    },
+    {
+      "name": "val_dev_bucket_0",
+      "split": "val_dev",
+      "primary_bucket": 0,
+      "sub_bucket": null,
+      "language": "python",
+      "raw_text": "Development sample 0.\ndef square(x):\n    return x * x\n"
+    },
+    {
+      "name": "val_dev_bucket_1",
+      "split": "val_dev",
+      "primary_bucket": 1,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Development sample 1.\n若 a = b 且 b = c，则 a = c。\n等式满足传递性。\n"
+    },
+    {
+      "name": "val_dev_bucket_2",
+      "split": "val_dev",
+      "primary_bucket": 2,
+      "sub_bucket": null,
+      "language": "en",
+      "raw_text": "Development sample 2.\nWater freezes at zero degrees Celsius.\nPressure changes this point.\n"
+    },
+    {
+      "name": "val_dev_bucket_3",
+      "split": "val_dev",
+      "primary_bucket": 3,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Development sample 3.\n她沿着河岸走。\n桥边有人等待。\n"
+    },
+    {
+      "name": "val_dev_bucket_4",
+      "split": "val_dev",
+      "primary_bucket": 4,
+      "sub_bucket": "5b_essay",
+      "language": "zh",
+      "raw_text": "Development sample 4.\n先记录观察。\n再检验解释是否成立。\n"
+    },
+    {
+      "name": "val_confirm_bucket_0",
+      "split": "val_confirm",
+      "primary_bucket": 0,
+      "sub_bucket": null,
+      "language": "python",
+      "raw_text": "Confirmation sample 0.\ndef square(x):\n    return x * x\n"
+    },
+    {
+      "name": "val_confirm_bucket_1",
+      "split": "val_confirm",
+      "primary_bucket": 1,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Confirmation sample 1.\n若 a = b 且 b = c，则 a = c。\n等式满足传递性。\n"
+    },
+    {
+      "name": "val_confirm_bucket_2",
+      "split": "val_confirm",
+      "primary_bucket": 2,
+      "sub_bucket": null,
+      "language": "en",
+      "raw_text": "Confirmation sample 2.\nWater freezes at zero degrees Celsius.\nPressure changes this point.\n"
+    },
+    {
+      "name": "val_confirm_bucket_3",
+      "split": "val_confirm",
+      "primary_bucket": 3,
+      "sub_bucket": null,
+      "language": "zh",
+      "raw_text": "Confirmation sample 3.\n她沿着河岸走。\n桥边有人等待。\n"
+    },
+    {
+      "name": "val_confirm_bucket_4",
+      "split": "val_confirm",
+      "primary_bucket": 4,
+      "sub_bucket": "5b_essay",
+      "language": "zh",
+      "raw_text": "Confirmation sample 4.\n先记录观察。\n再检验解释是否成立。\n"
+    }
+  ],
+  "capability_probes": [
+    {
+      "name": "val_dev_code_completion",
+      "split": "val_dev",
+      "probe_type": "code_completion",
+      "raw_prefix": "def add(x):\n    return x + 2\n",
+      "reference_continuation": "add(1)\n",
+      "expected_answer": null,
+      "test_code": "assert add(1) == 3"
+    },
+    {
+      "name": "val_dev_logic_derivation",
+      "split": "val_dev",
+      "probe_type": "logic_derivation",
+      "raw_prefix": "All 2 samples are red.\nA is one sample.\n",
+      "reference_continuation": "A is red.",
+      "expected_answer": "A is red.",
+      "test_code": null
+    },
+    {
+      "name": "val_dev_natural_continuation",
+      "split": "val_dev",
+      "probe_type": "natural_continuation",
+      "raw_prefix": "The 2 hikers reached the river.\n",
+      "reference_continuation": "They looked for a bridge.",
+      "expected_answer": null,
+      "test_code": null
+    },
+    {
+      "name": "val_confirm_code_completion",
+      "split": "val_confirm",
+      "probe_type": "code_completion",
+      "raw_prefix": "def add(x):\n    return x + 3\n",
+      "reference_continuation": "add(1)\n",
+      "expected_answer": null,
+      "test_code": "assert add(1) == 4"
+    },
+    {
+      "name": "val_confirm_logic_derivation",
+      "split": "val_confirm",
+      "probe_type": "logic_derivation",
+      "raw_prefix": "All 3 samples are red.\nA is one sample.\n",
+      "reference_continuation": "A is red.",
+      "expected_answer": "A is red.",
+      "test_code": null
+    },
+    {
+      "name": "val_confirm_natural_continuation",
+      "split": "val_confirm",
+      "probe_type": "natural_continuation",
+      "raw_prefix": "The 3 hikers reached the river.\n",
+      "reference_continuation": "They looked for a bridge.",
+      "expected_answer": null,
+      "test_code": null
+    }
+  ],
+  "eval_cases": [
+    {
+      "name": "val_dev_root",
+      "mother_name": "val_dev_root",
+      "split": "val_dev",
+      "variant_type": "root",
+      "raw_prefix": "The thermometer disagrees with the written record.\nA colleague asks for a conclusion.\n",
+      "good_continuation": "Check the instrument and repeat the measurement.",
+      "bad_continuation": "Copy the record without checking."
+    },
+    {
+      "name": "val_dev_derived",
+      "mother_name": "val_dev_root",
+      "split": "val_dev",
+      "variant_type": "additional_evidence",
+      "variant_note": "A repeat measurement is available.",
+      "raw_prefix": "The thermometer disagrees with the record again after a second measurement.\nWhat follows?\n",
+      "good_continuation": null,
+      "bad_continuation": null
+    },
+    {
+      "name": "val_confirm_root",
+      "mother_name": "val_confirm_root",
+      "split": "val_confirm",
+      "variant_type": "root",
+      "raw_prefix": "The pressure gauge disagrees with the written record.\nA colleague asks for a conclusion.\n",
+      "good_continuation": "Check the instrument and repeat the measurement.",
+      "bad_continuation": "Copy the record without checking."
+    },
+    {
+      "name": "val_confirm_derived",
+      "mother_name": "val_confirm_root",
+      "split": "val_confirm",
+      "variant_type": "additional_evidence",
+      "variant_note": "A repeat measurement is available.",
+      "raw_prefix": "The pressure gauge disagrees with the record again after a second measurement.\nWhat follows?\n",
+      "good_continuation": null,
+      "bad_continuation": null
+    }
+  ],
+  "compilation_windows": [
+    {
+      "name": "multi_window",
+      "split": "train_autonomous",
+      "window_index": 0
+    },
+    {
+      "name": "multi_window",
+      "split": "train_autonomous",
+      "window_index": 1
+    },
+    {
+      "name": "cold_zero",
+      "split": "train_cold_start",
+      "window_index": 0
+    },
+    {
+      "name": "cold_normal",
+      "split": "train_cold_start",
+      "window_index": 0
+    },
+    {
+      "name": "cold_recovery",
+      "split": "train_cold_start",
+      "window_index": 0
+    }
+  ]
+}

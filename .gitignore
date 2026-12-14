@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store
+/data_local/*
+!/data_local/artifacts/
+/data_local/artifacts/*
+!/data_local/artifacts/tokenizers/
+c02_report.json
+*c02_report*.json

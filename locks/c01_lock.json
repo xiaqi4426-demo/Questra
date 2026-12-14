@@ -1,0 +1,115 @@
+{
+  "base_model": {
+    "files": {
+      "config.json": {
+        "sha256": "1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db",
+        "size_bytes": 727,
+        "verified": true
+      },
+      "generation_config.json": {
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+        "size_bytes": 138,
+        "verified": true
+      },
+      "merges.txt": {
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "size_bytes": 1671853,
+        "verified": true
+      },
+      "model.safetensors": {
+        "sha256": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+        "size_bytes": 3441185608,
+        "verified": false
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "size_bytes": 7031645,
+        "verified": true
+      },
+      "tokenizer_config.json": {
+        "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+        "size_bytes": 9678,
+        "verified": true
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size_bytes": 2776833,
+        "verified": true
+      }
+    },
+    "hf_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "r2_snapshot_prefix": null,
+    "repo_id": "Qwen/Qwen3-1.7B-Base",
+    "snapshot_status": "metadata_locked"
+  },
+  "contract_version": "1.0",
+  "model_check": {
+    "eos_token_id": 151643,
+    "vocab_size": 151936
+  },
+  "t21_literal_token_ids": {
+    "</think>": [
+      522,
+      26865,
+      29
+    ],
+    "<think>": [
+      13708,
+      766,
+      29
+    ],
+    "<tool_call>": [
+      27,
+      14172,
+      13429,
+      29
+    ],
+    "<|endoftext|>": [
+      27,
+      91,
+      8691,
+      723,
+      427,
+      91,
+      29
+    ],
+    "<|im_start|>": [
+      27,
+      91,
+      318,
+      4906,
+      91,
+      29
+    ],
+    "<|to_self|>": [
+      27,
+      91,
+      983,
+      25637,
+      91,
+      29
+    ],
+    "<|to_world|>": [
+      27,
+      91,
+      983,
+      31792,
+      91,
+      29
+    ]
+  },
+  "tokenizer": {
+    "control_token_ids": {
+      "endoftext": 151643,
+      "to_self": 151669,
+      "to_world": 151670
+    },
+    "plain_file": "tokenizer_plain.json",
+    "plain_sha256": "60017021b1b2309396fc223613422d4a03f9c92ee479535e2e20c71fdd453e3a",
+    "plain_token_id_max": 151642,
+    "removed_added_tokens_count": 22,
+    "unicode_normalization": "NFC",
+    "v_doc_size": 151669,
+    "vocab_size": 151643
+  }
+}

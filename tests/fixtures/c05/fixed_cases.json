@@ -1,0 +1,365 @@
+{
+  "cases": [
+    {
+      "name": "empty_self_first_last_eos",
+      "is_doc_end": true,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "m0",
+      "is_doc_end": true,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nonempty_natural",
+      "is_doc_end": false,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "append_switch_force",
+      "is_doc_end": true,
+      "M_max": 2,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            6
+          ]
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            3
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "force_return_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "external_gap",
+      "is_doc_end": false,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            6
+          ]
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "external_load",
+          "token_ids": [
+            3
+          ],
+          "repeat": 32
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            7
+          ]
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "identical_world_other_document",
+      "document_id": "other",
+      "is_doc_end": true,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            9
+          ]
+        },
+        {
+          "kind": "switch_to_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "legal_window_long_distance",
+      "is_doc_end": false,
+      "large": true,
+      "M_max": 512,
+      "S_win_max": 2048,
+      "events": [
+        {
+          "kind": "world_write",
+          "token_ids": [
+            1
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            6
+          ],
+          "repeat": 512
+        },
+        {
+          "kind": "force_return_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            7
+          ],
+          "repeat": 512
+        },
+        {
+          "kind": "force_return_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            8
+          ],
+          "repeat": 512
+        },
+        {
+          "kind": "force_return_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            2
+          ]
+        },
+        {
+          "kind": "switch_to_self"
+        },
+        {
+          "kind": "self_write",
+          "token_ids": [
+            9
+          ],
+          "repeat": 512
+        },
+        {
+          "kind": "force_return_world"
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            2
+          ]
+        },
+        {
+          "kind": "external_load",
+          "token_ids": [
+            3
+          ],
+          "repeat": 8186
+        },
+        {
+          "kind": "world_write",
+          "token_ids": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "budget_cases": [
+    {
+      "s_used": 0,
+      "M_max": 2,
+      "S_win_max": 2,
+      "allowed": true
+    },
+    {
+      "s_used": 1,
+      "M_max": 2,
+      "S_win_max": 2,
+      "allowed": false
+    },
+    {
+      "s_used": 2,
+      "M_max": 2,
+      "S_win_max": 2,
+      "allowed": false
+    }
+  ],
+  "event_distance_probes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    31,
+    32,
+    63,
+    64,
+    8191,
+    8192,
+    11264,
+    55108,
+    55109,
+    65536
+  ],
+  "distance_scope": "Actual trajectory clocks come only from real events. Distances beyond the legal full-text window are operator-only probes.",
+  "shapes": {
+    "A": "dense main full-length appends until S_win_max; tail masked",
+    "B": "main no Self; K full-length candidates at every boundary"
+  }
+}
