@@ -35,17 +35,9 @@ Further details:
 - Editing one stream recomputes only that stream, from the edit point onward. World KV is a cache that can be rebuilt from text; Self KV and the recurrent state belong to the session.
 - Training runs over a whole sequence in parallel, and gives the same result as step-by-step generation.
 
-## Training and evaluation
+## Training
 
-![Training and evaluation system](docs/figures/system.png)
-
-The model is trained and evaluated in a loop:
-
-- **Data pipeline.** Builds the general text corpus and the cold-start demonstrations, and packs them into the two-stream training format in event order.
-- **Training and sampling engine.** One engine does both, because in full-text training the model samples its own Self segments while it reads a document.
-- **Evaluation and RL platform.** Runs the model together with an agent harness in isolated sandboxes, grades the results, and records full trajectories for later training.
-
-Training, sampling and inference all use the same model implementation. This repository currently contains the model, training, sampling and evaluation code; the data pipeline and the platform are not included yet.
+Training and sampling run in one engine, on the same model implementation. In full-text training the model reads a document, and at cut points in the text it samples its own Self segment; the whole window, including the sampled Self, then goes through one parallel training step. The parallel computation gives the same result as step-by-step generation.
 
 ## Repository layout
 
